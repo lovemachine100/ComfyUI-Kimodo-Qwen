@@ -1,0 +1,4 @@
+peft
+omegaconf
+pygltflib
+opencv-python

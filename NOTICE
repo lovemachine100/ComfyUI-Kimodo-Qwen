@@ -1,0 +1,28 @@
+ComfyUI-Kimodo-Qwen
+This is a derivative work of the two projects below. It is not a clean-room implementation.
+
+1. NVIDIA Kimodo - https://github.com/nv-tlabs/kimodo @ e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954
+   Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. Apache License 2.0.
+   License: licenses/LICENSE-kimodo-Apache-2.0.txt, licenses/ATTRIBUTIONS-kimodo.md
+   Used in kimodo_vendor/ (inference subset and SOMA skeleton assets).
+   The five skeleton files under kimodo_vendor/assets/skeletons/ are byte-identical copies from that
+   repository (kimodo/assets/skeletons/). They come with the Apache-2.0 codebase, not from the
+   Hugging Face checkpoint downloads. SOMA body model: https://github.com/NVlabs/SOMA-X (Apache-2.0).
+   Changes: imports made relative; LLM2Vec, TMR, Ardy, demo, viz and export modules removed;
+   model/loading.py reduced to the safetensors loader; package __init__ files trimmed.
+   runtime.py follows the generation and precision steps of upstream load_model().
+
+2. kimodo-qwen-adapter - https://github.com/ubaada/kimodo-qwen-adapter @ 9d78389a1478e1e622adf80adf9448e449cb5973
+   By ubaada. Declared Apache License 2.0 in its README (the repository has no LICENSE or NOTICE file).
+   The author's Hugging Face repository ubaada/kimodo-qwen3-0.6b-adapter is also tagged apache-2.0
+   and ships the same kimodo_qwen_encoder.py.
+   License text: licenses/LICENSE-kimodo-qwen-adapter-Apache-2.0.txt
+   Used in adapter_vendor/ (text encoder and GLB retargeting) and in runtime.py
+   (master clip format and quantized-denoiser precision handling). Changes are listed in each file header.
+
+Model weights are NOT included. Their terms differ from the code:
+- nvidia/Kimodo-SOMA-RP-v1.2: NVIDIA Open Model License
+- Qwen/Qwen3-Embedding-0.6B: Apache-2.0
+- ubaada/kimodo-qwen3-0.6b-adapter: declared Apache-2.0; distilled from a Llama-3 based teacher
+  (LLM2Vec-Meta-Llama-3-8B) and trained on text that includes non-commercial datasets
+  (Motion-X++, ShareGPT4V), so commercial use of the adapter weights is not settled.

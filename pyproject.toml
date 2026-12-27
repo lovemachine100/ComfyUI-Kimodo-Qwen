@@ -1,0 +1,8 @@
+[project]
+name = "comfyui-kimodo-qwen"
+version = "0.1.0"
+description = "Text-to-motion (NVIDIA Kimodo-SOMA-RP) with the Qwen3-0.6B text encoder adapter"
+license = { file = "LICENSE" }
+# Packages ComfyUI itself does not install. torch, numpy, scipy, einops, transformers, safetensors, pydantic come with ComfyUI.
+# Do NOT add the upstream `kimodo` package: it pins transformers==5.1.0.
+dependencies = ["peft", "omegaconf", "pygltflib", "opencv-python"]
